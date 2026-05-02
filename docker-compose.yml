@@ -1,0 +1,18 @@
+name: strickland-bot
+
+services:
+  strickland-bot:
+    build: .
+    container_name: strickland-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3088
+      DB_PATH: /app/data/ufc_database.sqlite
+    ports:
+      - "3088:3088"
+    volumes:
+      - ./data:/app/data
+      - ./cache:/app/cache
